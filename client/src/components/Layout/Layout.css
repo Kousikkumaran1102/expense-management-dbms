@@ -1,0 +1,171 @@
+/* src/components/Layout/Layout.css */
+
+/* 1. Import global variables (CRITICAL) */
+@import url("../../index.css"); 
+
+/* 2. Header Structure and Styling */
+.app-header {
+    /* Ensures the header uses your dark background */
+    background: var(--background) !important; 
+    
+    /* FIX: Align items horizontally and vertically */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px; /* Standard AntD height */
+    padding: 0 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1); /* Subtle separator */
+}
+
+.app-logo {
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* FIX: Alignment of Welcome message and Button */
+.user-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+}
+
+.welcome-message {
+    color: var(--primary); /* Use primary color against the dark header */
+    font-size: 16px;
+    font-weight: 400;
+}
+
+/* FIX: Styling for the Logout button (Matching dark theme) */
+.header-logout-btn {
+    background: var(--background) !important; 
+    border: 1px solid var(--accent) !important;
+    color: var(--accent) !important;
+    font-weight: 600;
+    transition: all 0.2s;
+    border-radius: 8px; 
+}
+
+.header-logout-btn:hover {
+    background: rgba(6, 182, 212, 0.1) !important; 
+}
+
+/* 3. Footer Styling */
+.app-footer {
+    /* Use the same dark background */
+    background: var(--background) !important;
+    color: var(--muted) !important;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 13px;
+    border-top: 1px solid rgba(255,255,255,0.05); /* Subtle separator */
+}
+
+/* Add or confirm these are in src/components/Layout/Layout.css */
+
+.app-content {
+    background: var(--background) !important; /* Forces the main content area to be dark */
+    flex-grow: 1; 
+    padding: 20px;
+    min-height: 85vh; 
+}
+
+/* Styling for the AntD Card headers to ensure titles are visible */
+/* Update the Card rule */
+.ant-card {
+    /* Keep mostly white, but add depth with a shadow */
+    background: #ffffff !important; 
+    border-radius: 12px;
+    
+    /* Stronger, but softer, shadow */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); 
+    
+    /* OPTIONAL: A very thin, subtle glass border */
+    border: 1px solid rgba(255, 255, 255, 0.05); 
+}
+
+.ant-card-head {
+    /* Set header background to match body (or a subtle gray) for contrast */
+    background: #ffffff !important; 
+    border-bottom: 1px solid #f0f0f0; 
+}
+
+.ant-card-head-title, .ant-card-head {
+    color: #1f2937 !important; /* Ensure the title text is dark */
+}
+
+/* Targets the table body */
+.ant-table-tbody > tr > td {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important; /* Lighter border */
+}
+
+/* Make table rows slightly darker to contrast with the white background */
+.ant-table-wrapper {
+    background: #f8f8f8; /* Light gray wrapper */
+    border-radius: 12px;
+    overflow: hidden; /* Ensures table corners are rounded */
+}
+
+/* Subtle dark-mode row striping (if needed, replace Bootstrap's table-striped) */
+.ant-table-tbody > tr:nth-child(even) > td {
+    background-color: rgba(0, 0, 0, 0.03) !important; /* Very light gray stripe */
+}
+
+/* Add/Update these rules in your Layout.css file */
+
+/* 1. Fix: Ensure card titles/headings are dark */
+/* Target any h5 or h3 inside a Card with the 'dark-text' class */
+/* Add/Update these rules in your Layout.css file */
+
+/* 1. Fix: Ensure card titles/headings (h5) are dark */
+.dark-text h5 {
+    color: #1f2937 !important; /* Dark Slate color for "Total Income", "Total Expense", etc. */
+}
+
+/* 2. Fix: Ensure summary amounts (h3) are dark initially */
+.dark-text h3 {
+    color: #1f2937 !important; /* Dark Slate color for the ₹ amounts */
+}
+
+/* 3. FIX: Color Overrides for Amounts (Targets text-success/text-danger classes used in JSX) */
+
+/* Applies green color for Income (text-success) */
+.dark-text .text-success {
+    color: #28a745 !important; /* Bootstrap Success Green */
+}
+
+/* Applies red color for Expense (text-danger) */
+.dark-text .text-danger {
+    color: #dc3545 !important; /* Bootstrap Danger Red */
+}
+
+/* Applies primary color for Balance (text-primary) */
+.dark-text .text-primary {
+    color: #007bff !important; /* Bootstrap Primary Blue */
+}
+
+/* 4. Fix: Ensure table header and body text is dark */
+.dark-text .ant-table-thead > tr > th,
+.dark-text .ant-table-tbody > tr > td {
+    color: #1f2937 !important; 
+}
+.dark-text h5, 
+.dark-text h3 {
+    /* Set color to the dark slate color */
+    color: #1f2937 !important; 
+}
+
+/* 2. Fix: Ensure table headers are dark */
+/* Targets the table header cells (th) inside the Transactions Card (which has dark-text) */
+.dark-text .ant-table-thead > tr > th {
+    /* Set background to light/white, and text to dark */
+    background-color: #ffffff !important; 
+    color: #1f2937 !important; /* Dark color for the headings like #, Amount, Category */
+    font-weight: 600;
+}
+
+/* 3. Fix: Ensure ALL text content in the table body is dark */
+/* Targets table body cells (td) inside the Transactions Card */
+.dark-text .ant-table-tbody > tr > td {
+    color: #1f2937 !important; /* Dark color for row content */
+}

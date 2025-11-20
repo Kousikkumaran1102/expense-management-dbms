@@ -1,0 +1,64 @@
+/* App.css (Global Styles) */
+
+/* ---------------------------------------------------- */
+/* 1. CSS Variables (The Foundation of the Theme) */
+/* ---------------------------------------------------- */
+:root {
+  /* Dark Background: Slate Blue-Gray */
+  --background: #020617; 
+  /* Primary Text Color: Near White */
+  --primary: #f8fafc;
+  /* Secondary Text Color: Muted Gray */
+  --muted: #94a3b8;
+  /* Accent Color: Cyan/Teal (used for buttons and links) */
+  --accent: #06b6d4; 
+  /* Glass Effect Base: Light transparent white */
+  --glass: rgba(255, 255, 255, 0.05); 
+}
+
+/* ---------------------------------------------------- */
+/* 2. Global Body & HTML Styles */
+/* ---------------------------------------------------- */
+html, body, #root {
+  /* Set base font and ensure dark background covers everything */
+  background-color: var(--background);
+  color: var(--primary); 
+  font-family: 'Inter', sans-serif; /* Use a modern font like Inter or similar */
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Ensure the wrapper elements take full height */
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------------------------------------------------- */
+/* 3. Global Typography & Link Resets */
+/* ---------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* Set default link style to use the accent color */
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.15s ease-in-out;
+}
+
+a:hover {
+    color: #22d3ee; /* Slightly brighter cyan on hover */
+    text-decoration: underline;
+}
+
+/* ---------------------------------------------------- */
+/* 4. Utility Classes (If you want them globally) */
+/* ---------------------------------------------------- */
+.muted {
+    color: var(--muted);
+}

@@ -1,0 +1,181 @@
+/* index.css */
+
+/* ---------------------------------------------------- */
+/* 1. Global CSS Variables (The Foundation of the Dark Theme) */
+/* ---------------------------------------------------- */
+:root {
+  --background: #020617; 
+  --primary: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #06b6d4; 
+  --glass: rgba(255, 255, 255, 0.05); 
+}
+
+/* ---------------------------------------------------- */
+/* 2. Global Resets and Layout Setup (CRITICAL FOR DARK BACKGROUND) */
+/* ---------------------------------------------------- */
+
+/* Reset default margins and padding */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 🚨 Enforce background on body/root */
+html, body, #root {
+  background-color: var(--background) !important; 
+  
+  color: var(--primary); 
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Ensure the root div takes full height */
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Target the application's root wrapper */
+.AppWrapper {
+    background-color: var(--background) !important;
+    min-height: 100vh;
+    width: 100%;
+    display: flex; 
+    flex-direction: column;
+}
+
+/* ---------------------------------------------------- */
+/* 3. Global Typography and Link Styles */
+/* ---------------------------------------------------- */
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.15s ease-in-out;
+}
+/* Must be in index.css to define the class */
+.dark-text {
+    color: #1f2937 !important; /* A dark slate color */
+}
+
+a:hover {
+    color: #22d3ee; 
+    text-decoration: underline;
+}
+
+.muted {
+    color: var(--muted);
+}
+/* Add these rules to your global/layout CSS file */
+
+.app-header {
+    /* Ensures the header uses your dark background */
+    background: var(--background) !important; 
+    
+    /* FIX: Align items horizontally and vertically */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+/* Style for the main 💰 Expense Manager title */
+.container h1 {
+    font-size: 2.2rem; /* Make it slightly larger */
+    letter-spacing: 1px;
+    font-weight: 800; /* Extra bold */
+    margin-top: 20px;
+    margin-bottom: 30px; /* More space below the title */
+}
+.app-logo {
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.user-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Space between username and button */
+}
+
+.welcome-message {
+    color: var(--primary);
+    font-size: 16px;
+    /* Optional: subtle muted color for "Welcome," if needed */
+}
+
+/* FIX: Styling for the Logout button */
+.header-logout-btn {
+    /* Use the dark primary background color */
+    background: var(--background) !important; 
+    border: 1px solid var(--accent) !important;
+    color: var(--accent) !important;
+    font-weight: 600;
+    transition: all 0.2s;
+    border-radius: 8px; /* Match your other components */
+}
+
+.header-logout-btn:hover {
+    background: rgba(6, 182, 212, 0.1) !important; /* light transparent accent color */
+}
+
+/* Add to your global/layout CSS file */
+
+/* Universal button transition */
+.ant-btn {
+    transition: all 0.3s ease-in-out !important; 
+    border-radius: 8px !important;
+}
+
+/* Hover effects for Ant Design default buttons (e.g., filter buttons) */
+.ant-btn-default:hover, .ant-btn-default:focus {
+    transform: translateY(-2px); /* Lift effect */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+    border-color: var(--accent) !important; 
+    color: var(--accent) !important; 
+}
+
+/* Hover for your custom Logout button (assuming it has header-logout-btn class) */
+.header-logout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(6, 182, 212, 0.3);
+    background: rgba(6, 182, 212, 0.1) !important;
+}
+
+/* Styling and animation for the Floating Add Button */
+.add-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    font-size: 20px;
+    /* Use your accent color for the button */
+    background: var(--accent); 
+    color: var(--background); 
+    border: none;
+    cursor: pointer;
+    z-index: 999;
+    border-radius: 50%; /* Make it round */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.add-btn:hover {
+    color:white;
+    transform: translateY(-3px); /* Pronounced lift */
+    box-shadow: 0 8px 20px rgba(6, 182, 212, 0.7); /* Strong accent shadow */
+}
